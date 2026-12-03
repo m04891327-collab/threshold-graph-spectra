@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript or verification code, please cite it using the metadata below."
 type: software
 title: "Recovering threshold graphs from graph spectra"
-version: "1.1.0"
+version: "1.0.0"
 date-released: "2026-12-03"
 license: CC-BY-4.0
 repository-code: "https://github.com/m04891327-collab/threshold-graph-spectra"

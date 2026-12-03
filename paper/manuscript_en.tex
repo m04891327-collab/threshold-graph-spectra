@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[letterpaper,margin=0.85in]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage[hyphens]{url}
 
 \newcommand{\one}{\mathrm{1}}
 \newcommand{\tr}{\operatorname{tr}}
@@ -9,7 +10,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4.5pt}
 \raggedbottom
 \title{Recovering threshold graphs from graph spectra}
 \author{Cunzhe Li}
@@ -17,28 +18,25 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-All graphs are finite, simple and undirected.
+All graphs are finite, simple, undirected, and nonempty ($n\ge1$).
 The maximum-eccentricity spectrum determines every connected threshold graph.
 For the standard minimum convention we give necessary collision invariants,
 prove uniqueness for at most three run pairs, and locate the roots of a reflected
-spectral factor at every block count. At four run pairs there are at most two
-realizations. A computable quadratic identifies the only possible alternative,
-and the values and derivatives at two endpoints exclude all four-pair words
-with first clique size one. At fixed final length only finitely many four-pair
-words can have a mate. Exact finite certificates give uniqueness whenever the
-total clique size is at most 64 or the final length is at most 12.
-We extend determination to first clique sizes two and three. For any fixed
-seven-cell core at most three universal lengths can admit a mate. A nonzero
-polynomial in the core lengths excludes every universal length off its zero set.
-Unrestricted uniqueness at four or more run pairs remains open.
+spectral factor at every block count. At four run pairs ($m=4$) there are at most two
+realizations: a computable quadratic identifies the only possible alternative,
+the values and derivatives at two endpoints exclude all four-pair words
+with first clique size $s_1=1$, and only finitely many four-pair words can have a mate at any fixed final universal length $k$ or total core clique size $S=\sum_{i=1}^m s_i$ (excluding $k$).
+Exact finite certificates give four-pair uniqueness whenever $S\le64$, $k\le12$, or $s_1\le3$.
+For any fixed seven-cell core at most three universal lengths can admit a mate, and a nonzero polynomial in the core lengths excludes every universal length off its zero set.
+Unrestricted uniqueness for the minimum convention at four or more run pairs remains open.
 For fixed real pencils in adjacency, degree, $J$ and $I$, we classify universal
-integrality and give a countable algebraic description of all failures of determination.
-The degree matrix disproves the proposed master-identity necessity.
-A cubic divisor test settles maximum-eccentricity integrality for four creation blocks.
-Two infinite families replace the nonintegral example in the survey.
+integrality and give a countable algebraic description of all failures of determination;
+both directions of the proposed master-identity conjecture fail as literally stated (necessity via the degree matrix and sufficiency via $\tfrac12 L$).
+A cubic divisor test settles maximum-eccentricity integrality for four creation blocks, and two infinite families replace the nonintegral example in the survey.
 \end{abstract}
 
 \section*{1. Words, distances and exact computation}
+All graphs are nonempty ($n\ge1$); the empty prefix in Section 2 is merely an initial determinant state.
 A word starts with 0. Each later 1 adds a universal vertex to the current graph,
 and each 0 adds an isolate. For order $n\ge2$ connected words end in 1.
 The last bit is forced by the presence of a universal vertex or an isolate
@@ -49,7 +47,7 @@ For a noncomplete graph let $k=t_m$, $H=\overline{G-T_m}$, $B=2A(H)$.
 The $k$ universal vertices have eccentricity 1. All others miss a neighbor
 (the last zero misses its predecessors, and earlier vertices miss that zero,
 with another zero available in a single initial independent run).
-Their eccentricity is 2. The standard minimum convention is used in [3].
+Their eccentricity is 2. The standard minimum convention is used in [3], while Section 13 of [1] uses the maximum convention. Already on $P_3=001$, the two spectra differ: $\operatorname{spec}(E_{\max}(P_3))=\{2,0,-2\}$ whereas $\operatorname{spec}(E_{\min}(P_3))=\{1+\sqrt3,1-\sqrt3,-2\}$.
 Keeping distance equal to the indicated minimum or maximum gives
 \[
  E_{\min}=\begin{pmatrix} B&J\\J&J_k-I_k\end{pmatrix},
@@ -92,14 +90,18 @@ An independent vertex-level exact check appears in Section 8.
 
 \section*{3. Recovery for the maximum convention}
 \textbf{Theorem.} Among connected threshold graphs, $E_{\max}$ determines $G$.
-The multiplicity of $-1$ is $k-1$, since $-1/2$ cannot be an eigenvalue of an
-integer matrix (a rational root of a monic integer polynomial is an integer).
-For a complete graph use $k=n$. Delete one $k-1$ and $k-1$ copies of $-1$
+Read the order $n\ge1$ from the spectrum size. If $n=1$ (spectrum $\{0\}$) or
+if $-1$ has multiplicity $n-1$, return $K_n$ and stop. Every noncomplete
+connected threshold graph has $k=t_m\le n-2$, and its $-1$ multiplicity is
+exactly $k-1$, since $-1/2$ cannot be an eigenvalue of the integer matrix $A(H)$
+(a rational root of a monic integer polynomial is an integer). Thus $K_n$ is
+separated from all noncomplete graphs directly from the spectrum. For every
+remaining (noncomplete) input, delete one $k-1$ and $k-1$ copies of $-1$
 from the spectrum, even when eigenvalues coincide, then halve the rest.
 This gives the adjacency spectrum of $H$. Its final creation step is dominating
 because the core of $G$ ends in a zero. Thus $H$ is connected.
-It remains to recover its adjacency word. The following elementary inversion
-also supplies a proof of the published adjacency determination theorem in the case used here [2].
+It remains to recover its adjacency word (which also follows directly from [2, Theorem~6]);
+the following elementary inversion supplies a self-contained proof in the case used here.
 
 Write the independent and dominating run lengths as $i_1,j_1,\ldots,i_l,j_l$, including the canonical initial zero.
 Let $I=\sum i_h$, $D=\sum j_h$. The symmetric quotient has diagonal blocks
@@ -137,7 +139,12 @@ $1/R$. Stop at the known final length. This recovers the word, including
 $i_1=1$. Complement $H$ and join the recovered $k$ universals to obtain $G$.
 
 \section*{4. What the standard minimum spectrum determines}
-Use $S=\sum s_i$, $T=\sum_{i<m}t_i$. Set $y=x+1$, $X=x/2$, $Y=(x+2)/2$,
+Read the order $n\ge1$ from the spectrum size. If $n=1$ (spectrum $\{0\}$) or
+if $-1$ has multiplicity $n-1$, return $K_n$ and stop. Every noncomplete
+connected threshold graph has $k=t_m\le n-2$ and, as shown below, $-1$
+multiplicity $k-1<n-1$; hence the complete-graph branch separates directly
+from the spectrum before run recovery begins. Assume henceforth that $G$ is
+noncomplete, and use $S=\sum s_i$, $T=\sum_{i<m}t_i$. Set $y=x+1$, $X=x/2$, $Y=(x+2)/2$,
 $z=XY$. For $B=2A(H)$ divide $\det(xI-B)$ and $\det(xI-B+2J)$
 by $x^T(x+2)^S$ and denote the resulting functions by $P,R$.
 They start at $(1,1)$ and a clique step of length $s$ or an independent
@@ -157,7 +164,12 @@ already holds. Hence $P+R\ne0$ and the $-1$ multiplicity is exactly $k-1$.
 At $x=-2$, $X=-1$, each clique raises the pole order of $P$ by one, each
 following independent step copies its leading term to $R$ with a nonzero multiplier.
 In particular $P$ has pole order $m$, $R$ at most $m-1$, and $y-k/2\ne0$.
-So the multiplicity of $-2$ is $S-m$.
+So the multiplicity of $-2$ is $S-m$. Note that Qiu and Tang [3, §2] already
+established this quotient matrix, excluded $-1$ and $-2$ from its spectrum
+(Lemma~2.4), and obtained the exact quotient nullity
+$\mathbf{1}_{s_1=1}+\mathbf{1}_{(k,s_m)\in\{(3,3),(4,2)\}}$ for $m\ge2$
+(Lemma~2.5). Our contribution below is to combine the nullity bound with the
+sign at $-2$ to recover $(m,S,T)$ and derive the subsequent uniqueness results.
 
 
 \section*{4.1. Uniqueness for short words}
@@ -207,15 +219,18 @@ This recovers the parity of $T$.
 
 The zero multiplicity lies between $T-m+1$ and $T-m+3$. Indeed for a quotient
 nullvector with entries $a_i,b_i$ on $S_i,T_i$, the independent rows give
-$2\sum_{h>i}s_h a_h+kb_m=0$ for $i<m$. Differences force
-$a_2,\ldots,a_{m-1}=0$ and determine $b_m$ from $a_m$ for $m\ge2$.
-The clique row differences give $t_i b_i=a_{i+1}-a_i$.
+$2\sum_{h>i}s_h a_h+kb_m=0$ for $1\le i\le m-1$. For $m\ge2$, taking consecutive
+differences for $1\le i\le m-2$ (vacuous when $m=2$) forces
+$a_2,\ldots,a_{m-1}=0$ and row $m-1$ determines $b_m$ from $a_m$.
+The clique row differences give $t_i b_i=a_{i+1}-a_i$ for $1\le i\le m-1$.
 Only $a_1,a_m$ remain free; for $m=1$ the dimension bound is immediate.
-With $S-m$ and $S+T$ fixed, changing $m$ by one changes $T-m+1$ by two.
-Hence two candidates differ in $m$ by at most one. Equal parity of $T$
-excludes that difference as well. This recovers $m,S,T$ for every word;
-in particular the short-word theorem holds against all block counts.
-The internal lengths for $m\ge4$ are not recovered by this argument.
+Since $n$, $k$, and $r:=S-m$ are fixed by the spectrum, $S=r+m$ and
+$T=n-k-S=(n-k-r)-m$. Changing $m$ by one changes $T-m+1=(n-k-r+1)-2m$ by two
+and flips the parity of $T$. Hence two candidates differ in $m$ by at most one,
+and equal parity of $T$ (from the $-2$ sign above) excludes that difference as
+well. This recovers $m,S,T$ for every noncomplete word without invoking
+short-word uniqueness; in particular the short-word theorem holds against all
+block counts. The internal lengths for $m\ge4$ are not recovered by this argument.
 
 
 \section*{4.2. A factorization test for an arbitrary minimum spectrum}
@@ -254,14 +269,20 @@ of degree $2m$ and next coefficient $2S-1$ satisfying
 For each divisor recover $G_0$ and hence $U=L^{-1}
 \left(\begin{smallmatrix}F&G_0\\G_0^\sigma&F^\sigma\end{smallmatrix}\right)V^{-1}$
 over $\mathbb Q(y)$. Write its first row as $[u,-v_0/Y]$ and set $R=u/v_0$.
-Read a clique length as $1/R$ at $z=0$ (use $y=1$); remove it by subtracting
-that length from $1/R$ and inverting. Next read an independent length as
-$-\lim_{z\to0}zR$, and remove it by adding the length divided by $z$.
-Alternate for $2m-1$ lengths, stopping immediately after reading the last
-clique. Reject undefined steps and lengths outside the positive integers.
-Keep exactly those words of the specified order giving the input polynomial.
-These are all the mates: each actual word yields a divisor by the identity,
-and the two inversions are forced on every such word by the shear recurrence.
+In reverse creation order from $[1,0]$, a clique step $s$ updates
+$R\mapsto(s+1/R)^{-1}$ (beginning with $R=1/s_m$ on the last clique) and an
+independent step $t$ updates $R\mapsto R-t/z$. Each independent step creates a
+simple pole at $z=0$ of residue $-t$, and each preceding clique step converts
+that pole back to a finite nonzero value $R(0)=1/s$. Therefore, alternating
+for $2m-1$ steps, read each clique length as $1/R$ at $z=0$ (use $y=1$); if
+another independent step remains, undo it via $R\gets(1/R-s)^{-1}$, read the
+independent length as $-\lim_{z\to0}zR$, and undo it via $R\gets R+t/z$. Stop
+immediately after reading the $m$th (first-created) clique length without
+taking another reciprocal, which would divide by zero. Reject undefined steps
+and lengths outside the positive integers. Keep exactly those words of the
+specified order giving the input polynomial. These are all the mates: each
+actual word yields a divisor by the identity, and every reading and undo step
+is forced by the recurrence above.
 
 In particular, if the right side of (3) is the product of two irreducibles
 of degree $2m$ exchanged by reflection, only one can have next coefficient
@@ -302,11 +323,16 @@ cell gives $Q(-y)/a=y+k-kL_0$, hence
 \[
  \frac W a=y-kD_0,\qquad D_0=\frac{(y+1)L_0-1}{y-1}.
 \]
-There is no pole at 1 since $a(1)=2s_1\prod_{i<m}(-4t_i s_{i+1})\ne0$.
+Here $a(1)=2s_1\prod_{i<m}(-4t_i s_{i+1})\ne0$, so $L_0(1)$ is well defined.
+Evaluating the recurrence at $y=1$ gives $Q(-1)/a(1)=1+k/2$, while the
+bordering formula gives $Q(-1)/a(1)=1+k-kL_0(1)$. Since $k>0$, subtracting
+yields $L_0(1)=1/2$, which cancels the factor $y-1$ in the denominator of
+$D_0$; hence $D_0$ has no pole at $1$.
 For $-1<y<1$ the recursions for $a,b$ start strictly positive and change
 both signs together at every pair. Thus $a$ has no root there.
 At each eigenvalue $\lambda\ne1$ the residue of $D_0$ equals
-$(\lambda+1)/(\lambda-1)$ times the squared norm of the projection of $u$.
+$(\lambda+1)/(\lambda-1)$ times the squared norm of the projection of $u$
+(zero residues are permitted, as at $\lambda=-1$ when $s_1=1$).
 These residues are nonnegative, and $D_0$ vanishes at infinity.
 Choose a vector $v$ in the quotient space with these squared projection
 norms on the distinct eigenspaces. Then $W$ is the characteristic polynomial
@@ -343,12 +369,13 @@ zero before the first pole. Restoring common factors gives weak interlacing.
 
 For core lengths $(1,1,6)$ and $k=6$ the roots of $W$ are $-17,-1,2,3$;
 even the signs ordered by absolute value need not alternate. For $(1,1,2)$
-and $k=4$ both $1$ and $-1$ are roots of $W$, and $Q(1)=0$. A common
+and $k=4$ both $1$ and $-1$ are roots of $W=(y-1)(y+1)(y^2+5y-20)$, and $Q$ has a double root at $1$ (showing that common factors between $W$ and $Q$ do occur). A common
 root persists under any one-to-one change of variable defined there.
 
 \section*{4.4. At most two realizations for four run pairs}
 Let $N=S+T$, $c=2S-1$, and let $e,\tau$ count the edges and triangles of
-the core graph $H$. Write $p_j(W)$ for the sum of the $j$th powers of
+the core graph $H$, both already determined from the input spectrum via
+Section 4.1's second and third trace moments using the recovered $k,S,T$. Write $p_j(W)$ for the sum of the $j$th powers of
 the roots of $W$. The spectrum supplies both odd moments
 \[
  p_1(W)=-c,\qquad p_3(W)=-c-24e-48\tau+3k(N-1-4e).
@@ -371,10 +398,11 @@ Given one realization, the only possible other factor is
 $q_*(y)(W/q_*)(-y)$. Section 4.2 tests whether it gives a word.
 
 \textit{Proof.} For distinct realizations let $g=\gcd(W_1,W_2)$ be monic,
-and put $U_i=W_i/g$. By (3) the coprime monic $U_i$ are exchanged by
-reflection up to the sign of their leading term (use divisibility and equal
-degrees). At zero $W_1(0)=W_2(0)=-Q(0)\ne0$, so their residual degree
-is even. Its roots have vanishing first and third power sums, since these
+and put $U_i=W_i/g$ of common degree $d\ge1$. Dividing (3) by $g(y)g(-y)$
+gives $U_1U_1^\sigma=U_2U_2^\sigma$. Since $\gcd(U_1,U_2)=1$, $U_1$ divides
+$U_2^\sigma$, and equal monic degree forces $U_2(y)=(-1)^d U_1(-y)$.
+At zero $W_1(0)=W_2(0)=-Q(0)\ne0$, so $U_1(0)=U_2(0)\ne0$, forcing $d$ to be
+even and hence $U_2=U_1^\sigma$. Its roots have vanishing first and third power sums, since these
 sums agree before reflection. By Newton's identities the coefficients one and three places below the
 leading term vanish whenever present. A residual
 degree at most four would give an even polynomial and identical factors.
@@ -801,9 +829,13 @@ $[0]$. They recover the degrees by successive differences.
 With $a=-b$, the constant eigenvalue is $cn+d$ and the remaining ones are
 $b\lambda+d$, $\lambda\in\operatorname{spec}(L|_{\one^\perp})$.
 Delete one known constant eigenvalue, even in a tie. The diagonal case reads
-the degrees directly. Thus the degree matrix refutes Conjecture 13.9 in the
-specified span: its off-diagonal entries on an edge and a nonedge force
-$\alpha=\beta=0$ in $\alpha L+\beta J+\gamma I$, impossible on a nonregular star.
+the degrees directly. Thus the degree matrix refutes the necessity in
+Conjecture~13.9 in the specified span (already on $P_3$): its off-diagonal
+entries on an edge and a nonedge force $\alpha=\beta=0$ in
+$\alpha L+\beta J+\gamma I$, impossible on a nonregular graph. Moreover,
+literal sufficiency in Conjecture~13.9 also fails without an integrality
+constraint on the scalars: $M=\tfrac12 L$ has the stated affine form yet has
+nonintegral spectrum $\{0,3/2,3/2\}$ on $K_3$.
 For $a=b=0$ the spectrum depends only on order; universal integrality means $c,d\in\Z$.
 
 
@@ -891,9 +923,12 @@ $x^3-11x^2-42x+180$. Modulo 11 its values at $0,\ldots,10$ have no zero,
 so this monic cubic has no rational root. No final-block size repairs it.
 For $(8,5,6)$ the roots are $-5,3,14$. The full maximum spectrum is
 $-10,6,28$, together with twelve copies of $-2$, four zeros, one $k-1$
-and $k-1$ copies of $-1$, adding multiplicities in a tie. Counting the initial
-vertex separately could explain the one-vertex discrepancy; the survey's
-implementation is unknown. Two further triples $(6,12,2)$ and $(5,14,6)$
+and $k-1$ copies of $-1$, adding multiplicities in a tie. (Under the minimum
+convention at $k=1$, the same core gives quartic quotient
+$x^4-24x^3-191x^2+1652x+980\equiv x^4+x^2+2x+2\pmod3$, which has no root
+modulo 3 and is therefore nonintegral.) Whether counting the initial vertex
+separately accounts for the survey's $(7,5,6)$ cannot be verified without the
+survey's code. Two further triples $(6,12,2)$ and $(5,14,6)$
 give half-scaled roots $(-5,3,8)$ and $(-8,3,14)$, respectively.
 
 \textit{Family with $s=1$.} Choose $u,h\ge1$,
@@ -952,9 +987,12 @@ example $L^2$ has integral spectrum and determines a connected threshold
 graph by taking the nonnegative square roots. The constant pencils also
 show why a nondegeneracy hypothesis matters.
 
-The verification program compares full integer coefficient tuples within
-each order. It enumerates 65,536 words through order 17, with as many
-distinct polynomials as words for each convention. Through order 8 it
+The unified verification script \texttt{scripts/verify\_r4.py} (running
+\texttt{verify\_r1.py}--\texttt{verify\_r4.py} with \texttt{python -B},
+archived at \url{https://github.com/m04891327-collab/threshold-graph-spectra})
+compares full integer coefficient tuples within each order and reproduces all
+finite certificates of Sections~4.5 and 4.7. It enumerates 65,536 words through
+order 17, with as many distinct polynomials as words for each convention. Through order 8 it
 independently constructs all vertex distances and both eccentricity matrices
 and evaluates their characteristic polynomials by exact trace recursion.
 Finite arithmetic checks include the cubic obstruction, both families,
