@@ -1,0 +1,983 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+
+\newcommand{\one}{\mathrm{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\title{Recovering threshold graphs from graph spectra}
+\author{Cunzhe Li}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+All graphs are finite, simple and undirected.
+The maximum-eccentricity spectrum determines every connected threshold graph.
+For the standard minimum convention we give necessary collision invariants,
+prove uniqueness for at most three run pairs, and locate the roots of a reflected
+spectral factor at every block count. At four run pairs there are at most two
+realizations. A computable quadratic identifies the only possible alternative,
+and the values and derivatives at two endpoints exclude all four-pair words
+with first clique size one. At fixed final length only finitely many four-pair
+words can have a mate. Exact finite certificates give uniqueness whenever the
+total clique size is at most 64 or the final length is at most 12.
+We extend determination to first clique sizes two and three. For any fixed
+seven-cell core at most three universal lengths can admit a mate. A nonzero
+polynomial in the core lengths excludes every universal length off its zero set.
+Unrestricted uniqueness at four or more run pairs remains open.
+For fixed real pencils in adjacency, degree, $J$ and $I$, we classify universal
+integrality and give a countable algebraic description of all failures of determination.
+The degree matrix disproves the proposed master-identity necessity.
+A cubic divisor test settles maximum-eccentricity integrality for four creation blocks.
+Two infinite families replace the nonintegral example in the survey.
+\end{abstract}
+
+\section*{1. Words, distances and exact computation}
+A word starts with 0. Each later 1 adds a universal vertex to the current graph,
+and each 0 adds an isolate. For order $n\ge2$ connected words end in 1.
+The last bit is forced by the presence of a universal vertex or an isolate
+at each order greater than one. Vertices of the chosen kind are interchangeable.
+Peeling one at a time proves uniqueness, hence the count $2^{n-2}$.
+Write the runs as $0^{s_1}1^{t_1}\cdots0^{s_m}1^{t_m}$.
+For a noncomplete graph let $k=t_m$, $H=\overline{G-T_m}$, $B=2A(H)$.
+The $k$ universal vertices have eccentricity 1. All others miss a neighbor
+(the last zero misses its predecessors, and earlier vertices miss that zero,
+with another zero available in a single initial independent run).
+Their eccentricity is 2. The standard minimum convention is used in [3].
+Keeping distance equal to the indicated minimum or maximum gives
+\[
+ E_{\min}=\begin{pmatrix} B&J\\J&J_k-I_k\end{pmatrix},
+ \qquad E_{\max}= B\oplus(J_k-I_k).
+\]
+Rectangular $J$'s have the sizes dictated by the partition.
+For $K_n$, both matrices are $J_n-I_n$, including $K_1=[0]$ in matrix notation.
+Thus $s_1=1,m=1$ uses the complete-graph formula. Theorem 13.4 of the survey [1] uses the maximum convention. Its displayed
+split-graph spectrum does not specialize correctly there. For a star with
+$s\ge2$ leaves the core is $2A(K_s)$ and $k=1$.
+
+
+\section*{2. An exact polynomial recurrence}
+On a run of $l$ identical vertices with off-diagonal internal weight $w$,
+vectors supported there with sum zero are eigenvectors of eigenvalue $-w$.
+The complementary subspace consists of vectors constant on each run.
+The matrix of that restriction on cell indicators is the row-sum quotient.
+Normalized indicators give a symmetric similar matrix.
+These two invariant subspaces exhaust the entire space, also for singleton runs.
+
+Let $p$ be the quotient determinant $\det(xI-Q)$ and put
+$h=p\,\one^\top(xI-B_{\rm old})^{-1}\one$, with the old full vertex matrix in
+this definition. Start with $(p,h)=(1,0)$. Append $l$ vertices with common
+weight $w$ both internally and to every older vertex. Then
+\[
+ p'=(x-w(l-1))p-lw^2h,\qquad h'=lp+(x+w(l+1))h .
+\]
+Indeed the normalized new indicator has coupling $w\sqrt l\,\one$ to the
+old space and scalar diagonal $w(l-1)$. Its Schur complement is
+$D=x-w(l-1)-lw^2 h/p$. Solving the two block equations with right side
+$\one$ gives the new coronal $h/p+l(1+w h/p)^2/D$. Multiplication by $pD$
+gives the formulas. They hold as polynomial identities by clearing denominators.
+Multiply $p'$ by all local factors $(x+w)^{l-1}$ to obtain the full determinant.
+
+For $H$ the weights in creation order are $2,0,2,\ldots,2$, with the first
+vertex treated as belonging to the first clique. At the final $k$-clique use
+$(x+1)^{k-1}[(x+1-k)p-kh]$ for the minimum and
+$(x+1)^{k-1}(x+1-k)p$ for the maximum, restoring the core local factors.
+An independent vertex-level exact check appears in Section 8.
+
+\section*{3. Recovery for the maximum convention}
+\textbf{Theorem.} Among connected threshold graphs, $E_{\max}$ determines $G$.
+The multiplicity of $-1$ is $k-1$, since $-1/2$ cannot be an eigenvalue of an
+integer matrix (a rational root of a monic integer polynomial is an integer).
+For a complete graph use $k=n$. Delete one $k-1$ and $k-1$ copies of $-1$
+from the spectrum, even when eigenvalues coincide, then halve the rest.
+This gives the adjacency spectrum of $H$. Its final creation step is dominating
+because the core of $G$ ends in a zero. Thus $H$ is connected.
+It remains to recover its adjacency word. The following elementary inversion
+also supplies a proof of the published adjacency determination theorem in the case used here [2].
+
+Write the independent and dominating run lengths as $i_1,j_1,\ldots,i_l,j_l$, including the canonical initial zero.
+Let $I=\sum i_h$, $D=\sum j_h$. The symmetric quotient has diagonal blocks
+$0,C$ and off-diagonal block $V$ upper triangular with nonzero diagonal
+(group the independent cells first). The form $2u^\top Vv+v^\top Cv$ is congruent
+to $2u^\top v$ by an invertible change of $u$. Thus it has $l$ positive and $l$
+negative eigenvalues. Local factors give zero multiplicity $I-l$.
+The spectrum therefore gives $l,I,D$.
+
+
+\section*{3.1. Reading the run lengths}
+For this paragraph use the ordinary adjacency matrix $A$. Divide the full
+determinants of $xI-A$ and $xI-A+J$ by $x^I(x+1)^D$, using the counts
+for the current prefix. Start the resulting column at $(1,1)^\top$.
+The rank-one determinant identity and the preceding recurrence give the two
+updates, with $z=x(x+1)$,
+\[
+ T_0(i)=\begin{pmatrix}1&0\\i/x&1\end{pmatrix},\qquad
+ T_1(j)=\begin{pmatrix}1&-j/(x+1)\\0&1\end{pmatrix}.
+\]
+The first row of the product (latest factor on the left) is
+$[u(z),-v(z)/(x+1)]$. Its value on $(1,1)^\top$ is known from the
+spectrum. This uniquely gives both $u$ and $v$: substituting $-1-x$
+fixes $z$ but changes $1/(x+1)$. Subtract the two equations.
+
+Starting at $[1,0]$ and multiplying the factors in reverse creation order,
+a dominating run sends $v$ to $v+ju$, an independent run sends $u$ to
+$u-iv/z$. For $R=u/v$, the first dominating run encountered gives $R=1/j_l$.
+Each independent run gives $R\gets R-i/z$, each later dominating run gives
+$R\gets1/(j+1/R)$. After an independent step the pole at zero has residue
+$-i$, since the preceding dominating step has finite nonzero value $1/j$.
+Thus read the earliest independent length as $-\lim_{z\to0}zR$, undo that
+step, read $j=1/R(0)$, and undo the dominating step by subtracting $j$ from
+$1/R$. Stop at the known final length. This recovers the word, including
+$i_1=1$. Complement $H$ and join the recovered $k$ universals to obtain $G$.
+
+\section*{4. What the standard minimum spectrum determines}
+Use $S=\sum s_i$, $T=\sum_{i<m}t_i$. Set $y=x+1$, $X=x/2$, $Y=(x+2)/2$,
+$z=XY$. For $B=2A(H)$ divide $\det(xI-B)$ and $\det(xI-B+2J)$
+by $x^T(x+2)^S$ and denote the resulting functions by $P,R$.
+They start at $(1,1)$ and a clique step of length $s$ or an independent
+step of length $t$ respectively gives
+\[
+ P\gets P-sR/Y,\qquad R\gets R+tP/X.
+\]
+These are the same determinant updates with weight 2.
+After removing $(x+1)^{k-1}x^T(x+2)^S$, the minimum polynomial is
+\[
+ F=(y-k/2)P-(k/2)R. \tag{1}
+\]
+At $x=-1$ the first clique gives $(1-2s_1,1)$.
+Each independent step makes $R>|P|$, with $P<0$, and each following clique
+makes $-P>R>0$. For a noncomplete single clique $s_1\ge2$ the strict inequality
+already holds. Hence $P+R\ne0$ and the $-1$ multiplicity is exactly $k-1$.
+At $x=-2$, $X=-1$, each clique raises the pole order of $P$ by one, each
+following independent step copies its leading term to $R$ with a nonzero multiplier.
+In particular $P$ has pole order $m$, $R$ at most $m-1$, and $y-k/2\ne0$.
+So the multiplicity of $-2$ is $S-m$.
+
+
+\section*{4.1. Uniqueness for short words}
+\textbf{Theorem.} For fixed $m\le3$ the minimum spectrum determines the word.
+Every graph with $m\le3$ is
+distinguished even against arbitrary block counts.
+
+For fixed $m$, $k,S,T$ are now known. The squared trace moment gives
+$e(H)$ since $\tr E_{\min}^2=8e(H)+2k(S+T)+k(k-1)$.
+The third moment gives the triangle count of $H$: in a weighted triangle
+the edge product is 8 in the core, 2 for an internal core edge with one universal,
+and 1 with two or three universals. Each contributes six times its product.
+For $m=1$ this finishes. For $m=2$, writing $(s,t,r)$ for the core lengths,
+$e(H)=\binom S2+tr$ gives $r$, since $t=T>0$.
+
+For $m=3$ write $(s,i,v,j,r)$, $S=s+v+r$, $T=i+j$. Each independent
+vertex sees either $v+r$ or $r$ clique vertices. Let $N$ take these values
+with weights $i/T,j/T$. Edge and triangle counts give its first two moments
+by subtracting the clique contributions $\binom S2,\binom S3$.
+In particular $T^2\operatorname{Var}N=ijv^2>0$.
+Write the transfer product as
+\[
+ \begin{gathered}\begin{pmatrix}A&-B_0/Y\\C/X&D\end{pmatrix},\quad
+ A=1-A_2/z+A_4/z^2,\quad D=1-D_2/z+D_4/z^2,
+ \\ B_0=S-B_3/z+B_5/z^2,\qquad C=T-C_3/z .\end{gathered}
+\]
+Multiplying the five displayed shears gives
+$A_2=T\mathbb EN,\ D_2=ST-A_2,\ B_3=T\mathbb E[N(S-N)]$,
+$C_3=ivj,\ A_4=C_3r,\ D_4=C_3s,\ B_5=C_3sr$.
+In (1), $(P,R)=(A-B_0/Y,D+C/X)$. The leading pole at $Y=0$
+therefore gives $B_5$. At $x=-1$, (1) gives $P+R$; its still unknown
+terms are $16(A_4+D_4)-8C_3$. Hence the data give both
+\[
+ \frac{s+r-1/2}{sr},\qquad
+ \frac{T^2\operatorname{Var}N}{B_5}=\frac{S-s-r}{sr}.
+\]
+Their sum gives $sr$, then $s+r$. Swapping unequal $s,r$ swaps $A_4,D_4$
+and changes (1) by $y(A_4-D_4)/z^2$ up to sign. This orients the endpoints.
+Recover $v$ by subtraction and $i,j$ from the distinct values and the mean.
+
+At $x=-2$ approached from the right, the leading coefficient of $P$ in
+$Y^{-m}$ is negative: the first clique gives $-s_1$, each independent step
+copies it to $R$ with negative multiplier $t/X$, and each clique changes
+the sign back. Thus $F$ has positive leading coefficient. After dividing
+the full polynomial by $(x+2)^{S-m}$ its sign at $-2$ is $(-1)^{T+k-1}$.
+This recovers the parity of $T$.
+
+The zero multiplicity lies between $T-m+1$ and $T-m+3$. Indeed for a quotient
+nullvector with entries $a_i,b_i$ on $S_i,T_i$, the independent rows give
+$2\sum_{h>i}s_h a_h+kb_m=0$ for $i<m$. Differences force
+$a_2,\ldots,a_{m-1}=0$ and determine $b_m$ from $a_m$ for $m\ge2$.
+The clique row differences give $t_i b_i=a_{i+1}-a_i$.
+Only $a_1,a_m$ remain free; for $m=1$ the dimension bound is immediate.
+With $S-m$ and $S+T$ fixed, changing $m$ by one changes $T-m+1$ by two.
+Hence two candidates differ in $m$ by at most one. Equal parity of $T$
+excludes that difference as well. This recovers $m,S,T$ for every word;
+in particular the short-word theorem holds against all block counts.
+The internal lengths for $m\ge4$ are not recovered by this argument.
+
+
+\section*{4.2. A factorization test for an arbitrary minimum spectrum}
+There is a finite inverse procedure at every block count which avoids enumerating
+graphs of the given order. It also gives a sufficient irreducibility criterion.
+Use $x=y-1$, $X=(y-1)/2$, $Y=(y+1)/2$ and let $\sigma$ mean $y\mapsto-y$.
+Let $U$ be the scalar shear product from Section 4, $v=(1,1)^\top$,
+$\ell=(y-k/2,-k/2)$ and $D=\diag(-Y/X,1)$.
+The shears directly give $U^\sigma=DUD^{-1}$, $\det U=1$, $D^\sigma=D^{-1}$.
+Set $G_0=\ell U D^{-1}v$ and $F=\ell Uv$, the latter known from the spectrum.
+Multiplication gives the exact identity
+\[
+ \underbrace{\begin{pmatrix}\ell\\\ell^\sigma D\end{pmatrix}}_{L}
+ U\,\underbrace{[v,\ D^{-1}v]}_{V}
+ =\begin{pmatrix}F&G_0\\G_0^\sigma&F^\sigma\end{pmatrix},\qquad
+ FF^\sigma-G_0G_0^\sigma=\frac{k(k+2)y^2}{4z}.
+\]
+Indeed $\det L=k(k+2)y/(4X)$ and $\det V=y/Y$.
+Put $H=z^mF$ and $W=-4^m z^mG_0/(y-1)$. Then $W$ is a monic
+rational-coefficient polynomial of degree $2m$ with next coefficient $2S-1$.
+To check polynomiality, expand the alternating shears. Each product term
+uses at most $m$ factors $1/Y$ and $m-1$ factors $1/X$. In the first column
+it uses at most $m-1$ of either, since a rightmost clique shear off-diagonal
+cannot enter that column. Multiplication of this column by $-X/Y$ thus
+preserves the bounds. Consequently $z^mG_0$ is polynomial and divisible by
+$X$. At infinity the first row of $U$ is
+$[1+O(y^{-2}),-2S/y+O(y^{-2})]$ and the second is $[O(1/y),1+O(y^{-2})]$.
+This gives $G_0=-y+2-2S+O(y^{-1})$, proving the two leading coefficients.
+
+Using rational polynomial factorization, enumerate the monic divisors $W$
+of degree $2m$ and next coefficient $2S-1$ satisfying
+\[
+ W W^\sigma=\frac{16^m}{1-y^2}
+ \left(HH^\sigma-\frac{k(k+2)}4\,y^2z^{2m-1}\right). \tag{3}
+\]
+For each divisor recover $G_0$ and hence $U=L^{-1}
+\left(\begin{smallmatrix}F&G_0\\G_0^\sigma&F^\sigma\end{smallmatrix}\right)V^{-1}$
+over $\mathbb Q(y)$. Write its first row as $[u,-v_0/Y]$ and set $R=u/v_0$.
+Read a clique length as $1/R$ at $z=0$ (use $y=1$); remove it by subtracting
+that length from $1/R$ and inverting. Next read an independent length as
+$-\lim_{z\to0}zR$, and remove it by adding the length divided by $z$.
+Alternate for $2m-1$ lengths, stopping immediately after reading the last
+clique. Reject undefined steps and lengths outside the positive integers.
+Keep exactly those words of the specified order giving the input polynomial.
+These are all the mates: each actual word yields a divisor by the identity,
+and the two inversions are forced on every such word by the shear recurrence.
+
+In particular, if the right side of (3) is the product of two irreducibles
+of degree $2m$ exchanged by reflection, only one can have next coefficient
+$2S-1>0$. The word is then unique at \emph{any} block count.
+There is another all-count regime: for a core of order $N$, $k>2(2N-1)^N$
+ensures uniqueness. Each eigenvalue of $2A(H)$ has magnitude at most $2(N-1)$
+by the maximum-row-sum bound. The sum of absolute coefficients of its monic
+polynomial is therefore at most $(2N-1)^N$. A collision would make
+$(x+1)\Delta p$ divisible coefficientwise by $k$ (Section 8).
+Each coefficient has magnitude at most $2(2N-1)^N$, forcing $\Delta p=0$.
+
+
+\section*{4.3. Location of the reflected roots}
+Use the monic quotient $Q(y)=4^m H(y)/(y-1)$, the characteristic polynomial
+of the normalized cell quotient of $E_{\min}+I$. Assume throughout that the original graph is noncomplete. Put $d=y^2-1$.
+Start with $a=y-1+2s_1$, $b=1$. For each successive independent and clique
+pair $(t,s)$ replace $b$ by $db-2ta$, then $a$ by $da+2sb$ using the new $b$.
+The shear formulas, applied to the initial columns in Section 4.2, give
+\[
+ W=(y-k/2)a+(k/2)(y+1)b,\qquad
+ Q(-y)=(y+k/2)a+(k/2)(y-1)b .
+\]
+Indeed after the first clique the column for $G_0$ is $(-a/(y+1),b)^\top$;
+each subsequent pair introduces the common denominator $d$ and the two indicated
+updates. Reflection of the ordinary column gives the second formula.
+In particular $a\equiv(y+1)b\bmod 2$, so $W$ has integer coefficients.
+
+\textbf{Root-location theorem.} $W$ has $m$ negative and $m$ positive real
+zeros with multiplicities. Its zeros weakly interlace those of $Q$.
+Neither strict half-plane selection nor strict interlacing with the reflected
+factor holds in general.
+
+To see the first assertion, let $C$ be the normalized core quotient of
+$-I-2A(H)$ and $u$ the all-ones vector in normalized cell coordinates.
+The core determinant gives $a=\det(yI-C)$ (equivalently, set $k=0$ above).
+Write $L_0=u^\top(yI-C)^{-1}u$. Bordering $C$ by the reflected universal
+cell gives $Q(-y)/a=y+k-kL_0$, hence
+\[
+ \frac W a=y-kD_0,\qquad D_0=\frac{(y+1)L_0-1}{y-1}.
+\]
+There is no pole at 1 since $a(1)=2s_1\prod_{i<m}(-4t_i s_{i+1})\ne0$.
+For $-1<y<1$ the recursions for $a,b$ start strictly positive and change
+both signs together at every pair. Thus $a$ has no root there.
+At each eigenvalue $\lambda\ne1$ the residue of $D_0$ equals
+$(\lambda+1)/(\lambda-1)$ times the squared norm of the projection of $u$.
+These residues are nonnegative, and $D_0$ vanishes at infinity.
+Choose a vector $v$ in the quotient space with these squared projection
+norms on the distinct eigenspaces. Then $W$ is the characteristic polynomial
+of the symmetric matrix bordering $C$ by $\sqrt{k}\,v$ and a zero diagonal.
+
+The independent block of $C$ is $-I_{m-1}$. Eliminating it leaves a positive
+definite matrix $I+4VV^\top$ minus the rank-one matrix $2hh^\top$; here
+$V$ is the normalized clique-to-independent incidence block and
+$h_i=\sqrt{s_i}$. Its first diagonal entry is $1-2s_1<0$, as the first
+clique misses every independent vertex. Thus $C$ has $m$ negative and $m-1$
+positive eigenvalues. At zero $0<b/a<1$ after any pair by the recursions;
+this also holds before any pair if $s_1>1$. Consequently $W(0)/a(0)<0$.
+This ratio is minus the scalar Schur complement of $C$ in the border, so
+the border adds one positive eigenvalue.
+
+For interlacing with the \emph{known} polynomial $Q$, write $Q_1$ for the
+principal minor polynomial obtained by deleting the first cell. As a
+function of $s_1$, $Q$ is affine and its value at size zero is $(y+1)Q_1$.
+Indeed the decoupled first diagonal in $E_{\min}+I$ is then $-1$.
+In the ordinary recurrence the initial numerator is $y+1-2s_1$ and the
+second coordinate is 1. Subtracting $2y$ from the first numerator gives
+$-a$ initially and turns $Q$ into $-W$ by the same updates. Hence
+$Q+W=-y\,\partial Q/\partial s_1$ and
+\[
+ \frac WQ=-1-\frac{y}{s_1}+\frac{y(y+1)}{s_1}\frac{Q_1}{Q}.
+\]
+The last quotient $Q_1/Q$ is a diagonal resolvent entry. Its residues
+are nonnegative. No root of $Q$ lies in $(-1,0)$: there $0<Y<1/2$, $X<0$,
+and after each clique $-P>R>0$ (the intervening independent step increases
+$R$). Thus $F=yP-k(P+R)/2>0$. All residues of $W/Q$ are nonnegative.
+After cancellation the quotient tends to 1 and decreases between successive
+poles, from $+\infty$ to $-\infty$ on each interior gap. There is also one
+zero before the first pole. Restoring common factors gives weak interlacing.
+
+For core lengths $(1,1,6)$ and $k=6$ the roots of $W$ are $-17,-1,2,3$;
+even the signs ordered by absolute value need not alternate. For $(1,1,2)$
+and $k=4$ both $1$ and $-1$ are roots of $W$, and $Q(1)=0$. A common
+root persists under any one-to-one change of variable defined there.
+
+\section*{4.4. At most two realizations for four run pairs}
+Let $N=S+T$, $c=2S-1$, and let $e,\tau$ count the edges and triangles of
+the core graph $H$. Write $p_j(W)$ for the sum of the $j$th powers of
+the roots of $W$. The spectrum supplies both odd moments
+\[
+ p_1(W)=-c,\qquad p_3(W)=-c-24e-48\tau+3k(N-1-4e).
+\]
+Indeed $L_0=N/y+(-N-4e)/y^2+O(y^{-3})$, so $v^\top Cv=N-1-4e$.
+The cubic trace of the border is $\tr C^3+3k v^\top Cv$.
+On the full core $\tr(-I-2A(H))^3=-N-24e-48\tau$.
+Removing the $S-m$ local eigenvalues $+1$ and the $T-m+1$ local
+eigenvalues $-1$ gives the formula.
+
+\textbf{Four-pair theorem.} Every minimum spectrum with $m=4$ has at most
+two realizations among all connected threshold graphs. Define
+\[
+ B_*=\frac{-p_3(W)-c^3}{3c},\qquad q_*(y)=y^2+cy-B_* .
+\]
+A second realization requires $B_*$ to be a positive integer and $q_*$
+to divide $W$. In particular one may reject a collision from the input
+spectrum alone if $q_*$ does not divide the product in (3).
+Given one realization, the only possible other factor is
+$q_*(y)(W/q_*)(-y)$. Section 4.2 tests whether it gives a word.
+
+\textit{Proof.} For distinct realizations let $g=\gcd(W_1,W_2)$ be monic,
+and put $U_i=W_i/g$. By (3) the coprime monic $U_i$ are exchanged by
+reflection up to the sign of their leading term (use divisibility and equal
+degrees). At zero $W_1(0)=W_2(0)=-Q(0)\ne0$, so their residual degree
+is even. Its roots have vanishing first and third power sums, since these
+sums agree before reflection. By Newton's identities the coefficients one and three places below the
+leading term vanish whenever present. A residual
+degree at most four would give an even polynomial and identical factors.
+Degree eight would give $g=1$ and $p_1(W)=0$, also impossible. The residual
+degree is six. The two graphs have equal inertia for $W$, so the sextic
+has three roots of each sign. The remaining quadratic has one root of each
+sign, first power sum $-c$ and third power sum $p_3(W)$. These determine
+$g=q_*$. Gauss's lemma gives integral coefficients. The resulting unique
+alternative factor determines at most one graph by Section 4.2.
+
+\textbf{Endpoint corollary.} Distinct four-pair mates must have different
+first clique lengths $s_1$. In particular all four-pair graphs with $S=4$
+are determined, as are all with $s_1=1$ and $k\notin\{3,4\}$, at
+arbitrary core order. To see this, evaluation of the recursions gives,
+for $m\ge2$ and $P_*=\prod_i s_i\prod_{i<m}t_i$,
+\[
+ \begin{split}
+ Q(-1)&=(k+2)(-4)^{m-1}P_*,\qquad
+ W(-1)/Q(-1)=-(1-1/s_1),\\
+ Q(1)/Q(-1)&=-(1-1/s_1)(2-k+k/s_m)/(2+k).
+ \end{split}
+\]
+The two residual sextics differ only in their linear terms, so
+$W_1-W_2$ is a nonzero scalar multiple of $yq_*$. As
+$q_*(-1)=1-c-B_*<0$, their values at $-1$ differ. If $S=4$ all $s_i=1$.
+If $Q(1)=0$, then $s_1=1$ unless $(k,s_m)=(3,3)$ or $(4,2)$.
+This proves the stated uniqueness regimes. For example the core
+$(2,1,2,1,3,1,5)$ with $k=2$ is also certified by $B_*=2196/23$.
+Whether the nontrivial sextic reflection ever gives another graph remains open.
+
+\textit{Two exhaustive slices.} Fix $(m,S,T)=(4,24,20)$ or $(5,17,15)$.
+Enumerating both positive compositions gives 302,841 and 662,480 cores.
+For an independent cell put $n_i=\sum_{j>i}s_j$. Equality of
+$\sum t_i n_i$, $\sum t_i n_i^2$, and $P_*$ is necessary by the two
+moments of Section 4.1 and the endpoint evaluation. The 4,823 and 99,276
+surviving unordered pairs respectively fail the polynomial collision
+equation of Section 8 for every positive integer $k$. Since the spectrum
+recovers $m,S,T,k$, every graph in these slices is distinguished in the
+whole class. The enumeration and polynomial tests are reproduced by the verifier.
+
+\section*{4.5. Endpoint values and derivatives for four pairs}
+\textbf{Theorem.} At $m=4$ the minimum spectrum determines every word
+with $s_1=1$, with $k\le12$, or with $S\le64$. For each fixed $k$,
+only finitely many four-pair words can have a mate, and they can be
+enumerated effectively. The same finiteness holds at fixed $S$.
+The bounds 12 and 64 below use an exact finite computation.
+
+Suppose two distinct words realize $Q$. Write $a,i$ for the first clique
+and first independent size of one word, and $e,j$ for the last core clique
+and last independent size of the \emph{other} word. Both orientations will
+be used. For the three independent cells put $n_l=\sum_{h>l}s_h$.
+Substitute $e(H)=\binom S2+\sum t_l n_l$ and
+$\tau(H)=\binom S3+\sum t_l\binom{n_l}{2}$ into the formula for $p_3$.
+With $B=B_*$, this gives
+\[
+ c[B-k(S-1)]=\sum_{l=1}^3 t_l f(n_l),\qquad
+ f(n)=8n^2+k(4n-1).                                      \tag{4}
+\]
+In particular $B>k(S-1)$. Set $\ell=k/(k+2)$ and
+$h=q_*(1)/q_*(-1)=(B-2S)/(B+2S-2)$. The denominator is positive.
+
+For one word write $F_0=W(y)/Q(y)$, $L_0=W(-y)/Q(y)$ within this
+section. The sextic flip says $L_{0,2}=H F_{0,1}$ with
+$H(y)=q_*(-y)/q_*(y)$. At $-1$ both sides are regular. In Section 4.3
+the final ratio $b/a$ of the recurrence (where $a,b$ denote polynomials)
+equals $1/(2s_m)$ at $1$. Thus $L_0(-1)=(2-k+k/s_m)/(k+2)$,
+including the case $s_1=1$. The two endpoint equations become
+\[
+ h(1-1/a)=\ell(2-1/e)-1.                                \tag{5}
+\]
+Equivalently, for the ordering $W_1-W_2=2ryq_*$ the differences at
+$1$ and $-1$, divided by $Q(-1)$, are respectively
+$\ell(1/s_{m,1}-1/s_{m,2})$ and $1/s_{1,1}-1/s_{1,2}$.
+
+Since $h$ increases strictly with $B$, (4) gives
+$(k+2)h> k-2-2/(S-1)$. Multiplying by $1-1/a$ and using (5) gives
+\[
+ ka/e\ \le\ k-2+2(a-1)/(S-1)<k .
+\]
+The non-strict sign accommodates $a=1$. Hence $e>a$ in both orientations.
+For $k\le2$ the right side of the first inequality is at most
+$k(a-1)/(S-1)$, impossible since $e\le S-3$. For $k\ge3$,
+$k(S-1)>2S$ as $S\ge4$, so $0<h<1$.
+
+\textit{The derivative constraint.} Put $\delta=1-h$. Differentiating the
+same reflection at $-1$ yields
+\[
+ \frac{h}{i}=h\delta+\delta^2 a\left(1-\frac{2(a-1)}c\right)
+                 +\ell\,\frac{(a/e)^2}{j}.              \tag{6}
+\]
+Here are details for both local derivatives. The resolvent identity of
+Section 4.3 gives $F_0'(-1)=-1/a+(1-1/i)/(2a^2)$.
+Indeed solve $(E_{\min}+2I)v$ equal to the normalized first-cell indicator
+on cell constants, where invertibility on this space follows from $Q(-1)\ne0$.
+Subtract the first clique row from the second to obtain value
+$-1/(2i\sqrt a)$ on the first independent cell. Subtract that independent
+row from the first clique row to obtain $(1-1/i)/(2a\sqrt a)$ on the
+first clique. Negating its normalized coordinate gives $Q_1(-1)/Q(-1)$.
+For the other end write $R=b/a$ in the recurrence of Section 4.3.
+The last two updates give $R=[2e+(y^2-1)a_{\rm old}/b_{\rm new}]^{-1}$,
+so $R(1)=1/(2e)$ and $R'(1)=1/(4e^2j)$.
+The old numerator is nonzero at $1$ by the product formula there.
+Differentiate
+\[
+ \frac{W(y)}{Q(-y)}=
+ \frac{2y-k+k(y+1)R}{2y+k+k(y-1)R}.
+\]
+At the reflected argument this gives
+$L_0'(-1)=-(1-L_0(-1)^2)/2-\ell/(2e^2j)$.
+Finally $H'(-1)=(1-h^2)/2+\delta^2/c$. Substitution into
+$L_{0,2}'=H'F_{0,1}+HF_{0,1}'$ gives (6), even when $Q(1)=0$.
+
+Since $a(c-2a+2)-c=(a-1)(c-2a)\ge0$, (6) and $i\ge1$ give
+$h^2>\delta^2$, hence $h>1/2$. Order the first sizes as $a<b$.
+Equation (5) on the $b$ side gives $h<(k-2)b/[(k+2)(b-1)]$.
+For $k=3$ this is at most $2/5$. For $k=4$ it is at most $1/2$
+unless $(a,b)=(1,2)$. In that case $e=2$ by (5), $h<2/3$, and
+(6) reduces to $h(1+1/i)=1+1/(6j)$. Thus $i=1$ and $h\le7/12$.
+But using just $n_1=S-1$ in (4) gives
+$5c(B-1)-19c^2\ge4S^2+6S-54>0$ at $k=4$, i.e. $h>7/12$.
+This proves uniqueness for $k\le4$ without enumeration and closes both
+exceptions of Section 4.4. That corollary now handles every $s_1=1$.
+
+\textit{Finite search at fixed $S$.} Denote the last clique sizes on
+the $a,b$ sides by $d,e$, respectively. Equation (5) in both directions
+gives $d>e>a$ and $d>b$. Put
+\[
+ M=\frac{1/e-1/d}{1/a-1/b},\qquad
+ h=\ell M,\qquad k=\frac{2}{1-1/e-M(1-1/a)} .          \tag{7}
+\]
+The denominator must be positive, and $k$ integral. These formulas determine
+$B=1+c(1+h)/(1-h)$. The finite endpoint choices at fixed $S$ thus bound
+$k$ and (4) bounds all $t_l$. For a sharper enumeration use
+\[
+ \frac1i=D-\frac Cc+\frac Lj,\quad
+ D=\delta+\delta^2a/h,\quad C=2\delta^2a(a-1)/h,\quad
+ L=\ell(a/e)^2/h .                                     \tag{8}
+\]
+Here $a\ge2$ after the preceding exclusions. In either orientation
+$D-C/c>\delta>0$, so finitely many $i$ give $j=L/(1/i-D+C/c)>0$.
+With the two outer independent sizes fixed for each word, enumerate
+$d<n_2<S-a$ on the $a$ side. Equation (4) determines its middle
+independent size by division by $f(n_2)>0$. On the $b$ side use $e<n_2<S-b$.
+
+\textit{Finite search at fixed $k$.} It suffices to treat $S\ge k+2$.
+Since $b+e+2\le S$ and $e>a$, the smaller first size has $S-a>S/2$.
+Its contribution $8(S-a)^2/c>S$ in (4) gives $B>k(S-1)+S$. Therefore,
+writing $H_0=(k-2)/(k+2)$,
+\[
+ h>\frac{(k-1)S-k}{(k+3)S-(k+2)}
+   >H_0+\frac{2}{(k+3)(k+2)} .
+\]
+For the last comparison the numerator after subtracting $H_0$ is
+$4S-2(k+2)\ge2S$, over a denominator less than $(k+2)(k+3)S$.
+Since $h<H_0 b/(b-1)$, we have $b-1<(k-2)(k+3)/2$.
+Also (5) gives $e<ka(b-1)/[(k-2)(b-a)]$. Thus $a,b,e$ are bounded,
+then $h$ and $d$ are forced. All divisions use $k\ge5$, $b>a\ge2$.
+
+For any such endpoints enumerate $1\le i<1/\delta$ and put $g=1/i-D$.
+If $g<0$, (8) gives $c<C/(-g)$. If $g>0$, enumerate $j<L/g$ and
+obtain $c=C/(L/j-g)$. If $g=0$, one has $j=Lc/C$. Even in this
+case (4) bounds $c$. Put $\sigma=(1+h)/\delta$ and $A=2a-1$. Using
+$n_1=(c-A)/2$ and the strict positivity of the other two terms gives
+\[
+ i[2(c-A)^2+k(2(c-A)-1)]-(\sigma-k/2)c^2-(1+k/2)c<0.
+\]
+Its quadratic coefficient is positive. Indeed $i=1/D=1/\delta-
+a/(h+\delta a)$, and (5) gives $\delta+h/a=(4+k/e)/(k+2)$. Hence
+$2i-\sigma+k/2=(k+2)/2-2(k+2)/(4+k/e)>0$.
+This proves effective finiteness, including the exceptional denominator.
+For fixed $k$ and $S$, (4) finishes the enumeration.
+
+\textit{Exact certificates.} For $4\le S\le64$ apply (7), keep integral
+$B$ and require the budget in (4) to cover at least
+$f(S-a)+f(d+1)+f(d)$ and its counterpart. There are 8,533 endpoint
+records. Of these, 334 admit the first oriented derivative equation.
+There are 53 joint choices of outer independent lengths, and zero
+pairs of completed cores. For $5\le k\le12$, $S\ge65$, apply the fixed-$k$
+bounds and (8) in both orientations. With
+$c_{\min}=2\max(65,a+d+2,b+e+2)-1$, discard an endpoint record if
+$\delta^2 x(1-2(x-1)/c_{\min})\ge h^2$ for $x=a$ or $b$, by (6).
+The denominator of $\sigma$ must be odd since $B$ is integral and $c$
+is odd. The remaining 255 records give one integral-$B$ size in the
+intersection of the two enumerated supersets, and no joint solution to (8).
+The verification program implements these loops using integer and rational
+arithmetic. In particular no upper cutoff on $T$ is used in either certificate.
+
+\section*{4.6. Moment and interlacing tests}
+Let $P_j=p_j(W)-p_j(q_*)$. The product (3) supplies twice each even
+power sum of $W$. If a second realization exists, $P_j=p_j(U)$.
+Newton's identities for the sextic give
+\[
+ u=-P_2/2,\qquad v=-(P_4+uP_2)/4,\qquad
+ d_0=-(P_6+uP_4+vP_2)/6.
+\]
+Its three negative and three positive roots imply $d_0<0$.
+Writing $A(y)=y^6+uy^4+vy^2+d_0$, one recovers $r^2$ as the
+coefficient of $y^2$ in $A(y)^2-W(y)W(-y)/(q_*(y)q_*(-y))$.
+All $P_2,P_4,P_6$ must be positive. For the six squared roots,
+Cauchy--Schwarz and expansion of products give
+\[
+ P_2^2\le6P_4,\quad P_4^2\le P_2P_6,\quad
+ P_4\le P_2^2,\quad P_6\le P_2P_4 .
+\]
+These moment bounds alone can pass: core $(3,13,17,13,6,17,15)$ with
+$k=49$ has $B=7205$ and $(P_2,P_4,P_6)=(1906,1959966,2553190966)$,
+but the quadratic remainder is nonzero.
+
+There is also a test on $Q$ alone once $B$ is known. Write $\alpha<0<\beta$
+for the roots of $q_*$. No root $\lambda$ of $Q$ outside $\{0,\pm1\}$
+may satisfy $\beta\le|\lambda|\le-\alpha$ in a collision. Indeed (3)
+in quotient form gives $W(\lambda)W(-\lambda)=
+k(k+2)\lambda^2(\lambda^2-1)^6>0$. Thus neither value vanishes.
+The pole of $W/Q$ is simple by Section 4.3, hence so is the root of $Q$.
+Both realizations have positive residues there. Consequently
+$W_1(\lambda)W_2(\lambda)>0$, while the flip gives
+$W_2(\lambda)/W_1(-\lambda)=q_*(\lambda)/q_*(-\lambda)$.
+Both quadratic factors are nonzero and their product has the sign of
+$(\lambda^2-\beta^2)(\lambda^2-\alpha^2)$. This proves the exclusion.
+
+Two rational root isolations illustrate the limits of an extremal-root
+argument. Each ordered pair below counts roots strictly below $\alpha$
+and $\beta$, respectively; all eight roots of each polynomial are counted.
+\[
+\begin{array}{c|r|r|c|c}
+\text{core}& k&B&W&Q\\ \hline
+(3,3,2,2,3,3,1)&2&96&(1,7)&(0,6)\\
+(1,3,1,1,1,1,1)&10&128&(0,8)&(0,7)
+\end{array}
+\]
+The first has a pole in the forbidden band and the second has none.
+Across 40,000 seeded draws, 902 had integral $B$ and none of those passed
+the moment bounds or had $q_*\mid W$. These counts describe the specified
+sample. For $S>64$, $k>12$, $s_1>1$, a general proof or explicit pair
+is still missing.
+
+\section*{4.7. Small first cliques and an obstruction for a whole core}
+
+\textbf{First-clique theorem.} Every four-pair word with $s_1\le3$ is
+determined among all connected threshold graphs. At any fixed first clique
+size there are only finitely many possible exceptional words, effectively.
+
+Indeed in either orientation of (5), $h<1$ gives
+$k(e-a)<(4a-2)e$. Since $e\ge a+1$, division by $e-a$ yields
+$k<(4a-2)(a+1)$. The finiteness assertion now follows from Section 4.5.
+Order the two first sizes as $a<b$. If either is at most three, Section 4.5
+leaves $a=2,3$, $S\ge65$ and either $13\le k\le17$ or $13\le k\le39$, respectively. In particular $S\ge k+2$. For each $k$ use
+the bounds on $b,e$ and the two supersets of odd $c$ in Section 4.5.
+An explicit integer formula for the remaining endpoint is
+\[
+ d=\frac{kb(a-1)e}{ka(b-1)-(k-2)(b-a)e}.
+\]
+Reject a nonpositive denominator or a nonintegral $d$,
+and require $d>\max(b,e)$. For $a=2,3$ respectively the endpoint counts
+are 9 and 63. The intersections with integral $B$ have 3 and 7 size
+records. Only one record satisfies both slope equations:
+$(k,S,a,b,d,e)=(34,77,3,9,51,4)$. The first and last independent lengths
+are $(45,6)$ and $(34,5780)$ on its two sides. The available budget in
+(4) is $1\,828\,656$. The minimum costs, using $n_2\ge s_4+1$ and
+$t_2\ge1$, are $2\,617\,640$ and $5\,259\,490$. This exhausts both ranges.
+
+\textbf{Fixed-core theorem.} Fix any seven core lengths and allow the
+universal length $k$ and the proposed mate to vary. At most three positive
+integer values of $k$ can admit a mate. Outside the zero set of one
+explicit nonzero polynomial in the seven lengths there are none. Thus
+among the $L^7$ cores with lengths in $\{1,\dots,L\}$, at most $O(L^6)$
+cores can admit a mate for \emph{any} $k$.
+
+Write $W_k=P+kV$, where $P=W_0$ and $V=W_1-W_0$ here denote the intercept
+and slope of the border recurrence for this one core. Define
+\[
+ A=c(S-1)+\sum t_l(4n_l-1),\qquad D=8\sum t_l n_l^2,\qquad
+ K(y)=A P(y)+[c\,y(y+c)-D]V(y).
+\]
+Both $A,D$ are positive and $cB=Ak+D$. Modulo $q_*$ one has
+$K\equiv A W_k$. In particular every exceptional $k$ supplies its own
+quadratic divisor of the same polynomial $K$. At zero, $P(0)=0$ and
+$V(0)\ne0$ by Section 4.3 at $k=1$, so $K(0)=-DV(0)\ne0$.
+Also $Bd_0=Q(0)=-kV(0)$, whence $B\mid DV(0)$.
+
+Write $v_i=[y^i]V$. The two leading coefficients of $W_k$ are fixed,
+so $\deg V\le6$. The identity $[y^5]W_k-c[y^6]W_k=Ak+D$ gives
+$v_5-cv_6=A$. Thus the coefficients of degrees eight and seven in $K$
+are $M=A+cv_6$ and $2cM$. If $M=0$, then $\deg K\le6$. Otherwise four
+distinct quadratics $y^2+cy-B$ would be pairwise coprime and their
+product, multiplied by $M$, would have degree-seven coefficient $4cM$.
+This proves the uniform bound.
+
+Put $z=y(y+c)$ and reduce $K$ to $U(z)+yJ(z)$ by $y^2=z-cy$.
+An exceptional $B$ is a common zero of $U,J$, of degrees at most
+four and three. The Sylvester determinant for these degree bounds is
+a polynomial in the core lengths (fixed rational denominators are harmless).
+At core $(2,1,1,1,1,1,1)$, $(c,A,D)=(9,57,112)$ and the two polynomials
+reduce modulo 5 to
+\[
+ 4z^4+3z^3+z^2+z+2,\qquad 3z^3+3z^2+2z+1 .
+\]
+They are coprime and retain both leading degrees. Hence the determinant
+is not the zero polynomial. A nonzero polynomial of total degree $d$
+has at most $dL^6$ zeros on the seven-dimensional grid: induct on the
+number of variables, separating zeros of the leading coefficient in the
+last variable and applying the univariate root bound elsewhere.
+The specialization can be tested directly by a univariate gcd even
+when its leading degrees drop.
+
+\textit{The second endpoint derivative.} Write $x=y+1$, let $s$ be the
+second clique on the first side, and let $v$ be the penultimate clique
+on the opposite side. Set $I=1/i$. With $F_0=f_0+f_1x+f_2x^2+O(x^3)$,
+Section 4.5 gives $f_0,f_1$, and the first-cell resolvent gives
+\[
+ f_2=\frac{g+n}{a},\qquad
+ g=-\frac{1-I}{2a},\qquad
+ n=\frac{(1-I)^2/a+I+I^2/s}{4a}.
+\]
+Indeed, in ordinary cell values, the inverse of $E_{\min}+2\mathrm{Id}$
+on the quotient applied to the normalized first-cell indicator has just
+the entries $(1-I)/(2a\sqrt a),-I/(2\sqrt a),I/(2s\sqrt a)$ on the
+first three cells, and zero elsewhere (multiply by the quotient).
+Its squared norm in normalized coordinates is $n$. The first diagonal
+resolvent entry is $g$ at $-1$ and has derivative $-n$. Inserting these
+in the formula for $W/Q$ in Section 4.3 gives $f_2$.
+
+At the opposite end let
+\[
+ R=\frac1{2e}-\frac{x}{4e^2j}
+     +\frac{1+1/(vj)+1/(ej)}{8e^2j}x^2 .
+\]
+This is the last ratio at $1-x$ through degree two: insert
+$R_{\rm old}(1)=1/(2v)$ into
+$[2e+(y^2-1)/((y^2-1)R_{\rm old}-2j)]^{-1}$.
+Writing $[x^2]$ for Taylor coefficient extraction, the exact second
+derivative condition, divided by two, is
+\[
+ [x^2]\frac{2(1-x)-k+k(2-x)R}{2(1-x)+k-kxR}
+ =
+ [x^2]\frac{q_*(1-x)}{q_*(-1+x)}(f_0+f_1x+f_2x^2).
+\]
+The dependence on the two interior sizes is affine in $1/v,1/s$, with
+respective coefficients $\ell/(4e^2j^2)$ on the left and
+$h/(4a^2i^2)$ on the right. Both orientations are necessary.
+
+\textit{Even moments.} For the residual sextic each root of magnitude
+$u$ has opposite-sign roots whose cubed magnitudes sum to at least $u^3$
+because $p_3=0$. Their squared magnitudes therefore sum to at least $u^2$.
+Hence $2u^2\le P_2$, giving $2P_4\le P_2^2$ and $2P_6\le P_2P_4$ by
+summing. On the integral core $(24,38,32,11,79,24,57)$ with $k=107$ these
+stronger bounds, all bounds of Section 4.6, and the forbidden-band test
+hold. Here $B=59032$ but $Q(0)\equiv54808\bmod B$. This word is therefore
+determined. The algebraic exceptional set still requires analysis for
+general $s_1\ge4$.
+
+\textit{Limits of the root tests.} The universal diagonal in the quotient
+of $E_{\min}+I$ equals $k$. Subtract the outer product of the vector of
+square roots of all cell sizes. The remaining matrix is the restriction of
+$(2A(H)+I-J)\oplus0$ to cell constants (with one universal coordinate).
+The core matrix has zero diagonal and off-diagonal entries of magnitude
+one. Its norm is at most $N-1$. Rank-one interlacing now places the seven
+smaller quotient eigenvalues in $[-(N-1),N-1]$, while the largest is at
+least $k$ by the universal coordinate. For a fixed core, both endpoints
+of the magnitude band divided by $\sqrt k$ tend to $\sqrt{A/c}$. Hence
+the band is empty of poles for all sufficiently large $k$ on that core.
+For instance the core $(21,16,31,9,79,25,56)$ has integral $B$ on the
+progression $k=149+373j$, $j\ge0$. This argument concerns the band test
+in isolation. Equation (5) separately bounds $k$ for every collision.
+
+In the 902 integral draws of Section 4.6, $P_6>P_2P_4$ occurs 775 times
+and $P_4>P_2^2$ occurs 680 times, counting overlaps. Only two draws also
+have $S\ge65$, $k\ge13$ and $s_1\ge2$. Both violate the two upper bounds.
+The integral example above explains why this sample cannot yield a
+universal moment obstruction.
+
+Even divisibility is compatible with strictly positive \emph{real}
+lengths in the outstanding size range. Fix the core
+$(21,t,31,9,79,25,56)$ and use the polynomials $U,J$ above.
+Their resultant has opposite signs at $39967017/10^6$ and $39967019/10^6$, with both leading degrees fixed there.
+Throughout the interval the degree-one subresultant takes opposite
+signs at $z=55338,55340$. At a resultant zero there is consequently
+a common $B$ between these integers, giving $93<(cB-D)/A<94$.
+The verifier certifies all signs by exact polynomial root counts.
+This establishes a limitation of arguments using only positivity and
+quadratic divisibility. The parameters in this construction do not
+give a graph.
+
+\section*{5. Universal integrality of a real pencil}
+Let $M=aA+b\operatorname{Deg}+cJ+dI$, with fixed real parameters.
+For $(a,b)\ne(0,0)$ its spectrum is integral on every connected threshold graph
+if and only if all parameters are integers and either $a=-b$ or $a=c=0$.
+Every universally integral pencil in this range determines the graph.
+
+\textit{Arithmetic necessity.} On $0^s1^t$, differences in the first cell
+give $bt+d$ for $s\ge2$ and every $t\ge1$. Thus $b,d$ are integers.
+Differences in the second give $b(n-1)-a+d$ for $t\ge2$, hence $a$ is an
+integer. The trace now implies $nc\in\Z$ at every order. Subtracting the values
+at consecutive orders $n,n+1$ gives $c\in\Z$, even if one starts at order two.
+The quotient diagonal entries are $cs+bt+d$ and $a(t-1)+b(s+t-1)+ct+d$.
+Its discriminant is
+\[
+ [(c-b)s+(a+b)-(a+c)t]^2+4(a+c)^2st. \tag{2}
+\]
+If $a+c\ne0$ and $c=b$, this is an increasing linear polynomial in $s$
+for each fixed $t$ and cannot be a square for every $s$ (successive square
+gaps grow). Otherwise put $B=c-b\ne0$, $K=a+b-(a+c)t$.
+The positive integer square roots of (2), if they exist at every $s$,
+have successive differences tending to $|B|$ by rationalization. These
+integer differences eventually equal $|B|$, so (2) is a square of a linear
+polynomial identically. Its discriminant in $s$ vanishes, giving
+$BK+(a+c)^2t=0$. Applying this at $t=1,2$ yields $B(a+b)=0$.
+
+If $a+c=0$ and $a\ne0$, take $G$ to be the join of one vertex with $\bar F$
+for any connected threshold graph $F$. Under complementation the pencil is
+$-aA(\bar G)-b\operatorname{Deg}(\bar G)+(a+c)J+[b(n-1)-a+d]I$.
+Here $\bar G=F\sqcup K_1$, and the scalar shift is integral. Applying the
+preceding case to $(-a,-b,0,0)$ again gives $a=-b$. The remaining possibility
+is the diagonal degree pencil.
+
+\textit{Sufficiency and inversion.} Degree multisets reconstruct words by peeling
+a universal vertex or isolate and updating the remaining degrees.
+For $L$, the spectrum is the multiset $\#\{v:\deg(v)\ge j\}$ for $1\le j\le n$.
+To see this, appending an isolate appends a zero. Appending a universal vertex
+raises each old eigenvalue on $\one^\perp$ by one and appends $n+1,0$ in place
+of the old constant direction. This follows from the block Laplacian with
+last column $-\one$. The degree counts obey exactly these updates, starting at
+$[0]$. They recover the degrees by successive differences.
+With $a=-b$, the constant eigenvalue is $cn+d$ and the remaining ones are
+$b\lambda+d$, $\lambda\in\operatorname{spec}(L|_{\one^\perp})$.
+Delete one known constant eigenvalue, even in a tie. The diagonal case reads
+the degrees directly. Thus the degree matrix refutes Conjecture 13.9 in the
+specified span: its off-diagonal entries on an edge and a nonedge force
+$\alpha=\beta=0$ in $\alpha L+\beta J+\gamma I$, impossible on a nonregular star.
+For $a=b=0$ the spectrum depends only on order; universal integrality means $c,d\in\Z$.
+
+
+\section*{6. An algebraic parameter criterion for determination}
+Here integrality is optional. All $a=0,\ b\ne0$ pencils determine the graph
+for every $c,d$: the characteristic polynomial after removing $dI$ is
+$p-cp'$, $p=\prod_v(x-b\deg v)$. The determinant lemma gives the formula.
+The map $p\mapsto p-cp'$ is invertible on polynomials of bounded degree
+by its triangular form. Use degree peeling as above.
+
+For $a\ne0$ put $r=b/a$, $s=c/a$. The following explicit countable union
+describes the entire exceptional set in the $(r,s)$ plane. It gives a
+finite construction at each order, using only pairs of binary words and
+univariate polynomial gcds. In particular \emph{every transcendental slope
+$r$ determines at every $s$}. It does not give a bounded-order decision
+algorithm for arbitrary algebraic input.
+
+For each unordered pair of different connected words of equal order,
+form $K=A+r\operatorname{Deg}$ for each word and compute
+\[
+ p=\det(xI-K),\qquad g=p-\det(xI-K-J).
+\]
+Let $f_i(r),h_i(r)$ be the differences between words of the coefficients
+of $x^i$ in $p,g$ respectively ($0\le i\le n$).
+Take the monic gcd of all $f_i h_j-f_j h_i$ that are nonzero polynomials.
+For each real root $r$ of this gcd contribute exactly the following points:
+if $h_j(r)\ne0$ for some $j$, contribute $(r,f_j(r)/h_j(r))$.
+If all $h_i(r)=0$, contribute the whole vertical line only when all
+$f_i(r)=0$. A constant gcd contributes nothing. All isolated candidates
+have $s\in\mathbb Q(r)$.
+
+\textit{Proof.} The rank-one formula gives $p-sg$. By coefficient comparison
+the rules solve the resulting linear equations in $s$. To prove that the gcd
+always exists, substitute $x=ru$ and let $r\to\infty$.
+The difference of the two $p$'s divided by $r^n$ tends coefficientwise to
+$D(u)$, the difference of the degree polynomials. It is nonzero by degree
+peeling. The corresponding difference of the $g$'s divided by $r^{n-1}$
+tends to $D'(u)$ by the adjugate formula. If $D$ is constant, the derivative
+argument alone needs care. Each connected degree polynomial has the common
+factor $u-(n-1)$, so a nonzero constant difference is impossible.
+Thus $D,D'$ are linearly independent. If all minors vanished identically,
+the two coefficient vectors after substitution and scaling would have rank at
+most one at every nonzero $r$ and in the limit, a contradiction.
+Every exceptional $r$ is therefore algebraic. Enumerating the pairs gives
+both directions of the criterion without choosing a matrix-specific proof.
+
+\textit{A whole exceptional line.} The prefixes 0110 and 0001 induce
+$K_3\sqcup K_1$ and $K_{1,3}$. Append any common nonempty suffix ending in 1.
+The resulting words have different degree multisets by peeling.
+On the four prefix coordinates $U=J_4/2-I_4$ is orthogonal and fixes $\one$.
+For $Q=A+\operatorname{Deg}$, direct multiplication gives
+$U\,\diag(J_3+I_3,0)\,U=Q(K_{1,3})$ with center last.
+The suffix adds a common scalar to the prefix diagonal and each cross column
+is constant. Hence $U\oplus I$ intertwines every $a=b$ pencil including $J$.
+This is an illustration of the exceptional line $r=1$; the distance-signless
+specialization already appears in the survey's Theorem 12.1. This answers the
+determination clause of its Open Problem 15.1 negatively. The request there
+for a closed spectral formula is a separate question.
+
+
+\section*{7. A cubic test and two infinite sets of solutions}
+Write the four-run word $0^s1^t0^u1^k$, all sizes positive. On the first three
+cells the maximum convention gives twice the quotient
+\[
+ C=\begin{pmatrix}s-1&0&u\\0&0&u\\s&t&u-1\end{pmatrix},\qquad
+ f(x)=\det(xI-C)=x(x+1)(x+1-s-u)-tu(x+1-s).
+\]
+Indeed the clique of size $s+u$ meets the independent $t$-cell only through
+its last $u$ vertices. Expansion gives the displayed cubic. The other
+eigenvalues are $-2$ with $s+u-2$ local copies, zero with $t-1$ local copies,
+and the full $k$-clique spectrum. An integer eigenvalue of $2C$ has rational
+half, hence an integer half because $f$ is monic. Thus all three roots of
+$f$ must be integers.
+
+\textbf{Finite Diophantine criterion.} Put $A_0=2-s-u$, $B_1=1-s-u-tu$ and
+$C_0=tu(s-1)$. For $s>1$, test the signed divisors $v$ of $C_0$; for $s=1$
+test just $v=0$. Accept if for one candidate
+\[
+ f(v)=0,\qquad (A_0+v)^2-4[B_1+v(A_0+v)]=w^2,\qquad
+ w\in\Z_{\ge0},\quad w\equiv A_0+v\pmod2 .
+\]
+Synthetic division and the quadratic formula prove necessity and sufficiency.
+This also covers repeated roots. The survey triple $(7,5,6)$ gives
+$x^3-11x^2-42x+180$. Modulo 11 its values at $0,\ldots,10$ have no zero,
+so this monic cubic has no rational root. No final-block size repairs it.
+For $(8,5,6)$ the roots are $-5,3,14$. The full maximum spectrum is
+$-10,6,28$, together with twelve copies of $-2$, four zeros, one $k-1$
+and $k-1$ copies of $-1$, adding multiplicities in a tie. Counting the initial
+vertex separately could explain the one-vertex discrepancy; the survey's
+implementation is unknown. Two further triples $(6,12,2)$ and $(5,14,6)$
+give half-scaled roots $(-5,3,8)$ and $(-8,3,14)$, respectively.
+
+\textit{Family with $s=1$.} Choose $u,h\ge1$,
+$t=h(uh+u-1)-1\ge1$. Put $v=uh$. Then
+$f=x(x+v)(x-v-u+1)$, since $v(v+u-1)=u(t+1)$.
+For example $(1,3,1)$ gives $0,\pm2$ before doubling.
+
+\textit{Family with $s>1$.} Start at $(P,V)=(3,1)$ and iterate
+\[
+ (P,V)\longmapsto(161P+360V,\ 72P+161V).
+\]
+The norm $P^2-5V^2=4$ is preserved since $161^2-5\cdot72^2=1$.
+Also $P\equiv3\bmod 10$ and $V$ is odd. After any positive number of steps put
+$h=(P-3)/10$ and choose $(s,t,u)=(2h+1,\,2(h+1),\,h)$.
+Here $f(h)=0$ and the remaining quadratic has sum of roots $2h-1$ and
+discriminant $20h^2+12h+1=V^2$. Both roots $(2h-1\pm V)/2$ are integers.
+Strict growth gives infinitely many different triples, for every $k\ge1$.
+The first is $(169,170,84)$ with roots $-105,84,272$.
+This proves the infinite-solution assertion of Conjecture 13.6 in its
+maximum convention and corrects its numerical illustration.
+
+
+\section*{8. Related quartics, scope and reproducibility}
+For the same four cells in their creation order, the standard minimum
+and adjacency quotients are respectively
+\[
+ Q_{\min}=\begin{pmatrix}
+ 2(s-1)&0&2u&k\\0&0&2u&k\\2s&2t&2(u-1)&k\\s&t&u&k-1
+ \end{pmatrix},
+\quad Q_A=\begin{pmatrix}
+ 0&t&0&k\\s&t-1&0&k\\0&0&0&k\\s&t&u&k-1
+ \end{pmatrix}.
+\]
+For the minimum the local factors are
+$(x+2)^{s+u-2}x^{t-1}(x+1)^{k-1}$; for adjacency they are
+$x^{s+u-2}(x+1)^{t+k-2}$. Here is a finite arithmetic test for both
+conventions represented by these quartics. Take $q=\det(xI-Q)$,
+remove all factors $x$, then enumerate signed divisors of the current
+constant coefficient, dividing out an integer root when found.
+Accept exactly when the residual polynomial is constant. Monicity proves
+the test, and the run decomposition proves that it tests the full spectrum.
+This covers those parts of Problem 15.9 at $m=2$; no classification for
+all its matrices or all block counts is asserted.
+
+For the seven linear examples, in the order $(a,b,c,d)$, one has
+\[
+\begin{array}{c|rrrr}
+ A&1&0&0&0\\L&-1&1&0&0\\Q&1&1&0&0\\D&-1&0&2&-2\\
+ D^L&1&-1&-2&2n\\ D^Q&-1&-1&2&2n-4\\ S_{\rm Seidel}&-2&0&1&-1
+\end{array}
+\]
+Indeed $D=2(J-I)-A$ and $\operatorname{Tr}=(2n-2)I-\operatorname{Deg}$
+by summing distances. The two $n$-dependent shifts are known integers
+at each order. Nonlinear matrices lie outside the classification; for
+example $L^2$ has integral spectrum and determines a connected threshold
+graph by taking the nonnegative square roots. The constant pencils also
+show why a nondegeneracy hypothesis matters.
+
+The verification program compares full integer coefficient tuples within
+each order. It enumerates 65,536 words through order 17, with as many
+distinct polynomials as words for each convention. Through order 8 it
+independently constructs all vertex distances and both eccentricity matrices
+and evaluates their characteristic polynomials by exact trace recursion.
+Finite arithmetic checks include the cubic obstruction, both families,
+quartic factorizations, degree reconstruction and parameter elimination.
+For a fixed pair of noncomplete cores of equal order, the minimum-convention
+collision equation is exactly $(x+1)\Delta p=k(\Delta p+\Delta h)$ for
+the \emph{full} core determinants and coronal numerators. At most one $k$
+can work for distinct cores: if two work then $\Delta p=\Delta h=0$
+and Section 3 recovers the same core. The existence of a positive integer
+solution for any remaining pair is unresolved here.
+
+\textbf{AI and tool disclosure.} OpenAI Codex assisted with proof exploration,
+exact Python verification, and typesetting with Tectonic. The mathematical
+arguments are presented for independent review.
+
+\small\raggedright
+\textbf{References.}\par
+[1] P. Manna, S. Mandal and F. C. Tura,
+\emph{The Spectral Theory of Threshold Graphs: A Survey}, arXiv:2610.22838v1
+(2026), source of the problem numbering.\par
+[2] J. Lazzarin, O. F. M\'arquez and F. C. Tura, No threshold graphs are
+cospectral, \emph{Linear Algebra Appl.} 560 (2019), 133--145.\par
+[3] Z. Qiu and Z. Tang, On the eccentricity spectra of threshold graphs,
+\emph{Discrete Appl. Math.} 310 (2022), 75--85 (minimum convention).
+\end{document}
+

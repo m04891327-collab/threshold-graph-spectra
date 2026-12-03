@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification code, please cite it using the metadata below."
+type: software
+title: "Recovering threshold graphs from graph spectra"
+version: "1.1.0"
+date-released: "2026-12-03"
+license: CC-BY-4.0
+repository-code: "https://github.com/m04891327-collab/threshold-graph-spectra"
+authors:
+  - family-names: "Li"
+    given-names: "Cunzhe"
+    orcid: "https://orcid.org/0009-0003-2593-5945"
+keywords:
+  - "spectral graph theory"
+  - "threshold graphs"
+  - "eccentricity matrix"
+  - "cospectral graphs"
+  - "integral graphs"
+  - "linear algebra"
+preferred-citation:
+  type: article
+  title: "Recovering threshold graphs from graph spectra"
+  year: 2026
+  authors:
+    - family-names: "Li"
+      given-names: "Cunzhe"
+      orcid: "https://orcid.org/0009-0003-2593-5945"
+  url: "https://github.com/m04891327-collab/threshold-graph-spectra"

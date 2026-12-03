@@ -1,0 +1,25 @@
+{
+  "title": "Recovering threshold graphs from graph spectra",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "Li, Cunzhe",
+      "orcid": "0009-0003-2593-5945"
+    }
+  ],
+  "description": "Spectral recovery, universal integrality, and eccentricity spectra of connected threshold graphs addressing Open Problems 15.7, 15.6, and Conjectures 13.6 and 13.9 of Manna, Mandal, and Tura (arXiv:2610.22838v1), including full maximum-eccentricity determination, at-most-two realizations and effective finiteness at four run pairs for the standard minimum convention, refutation and classification of universal integrality for four-parameter real pencils, and exact cubic Diophantine criteria with two infinite families. The four-pair results include determination at first clique sizes up to three and a fixed-core elimination theorem. Each core admits at most three candidate universal lengths, and a density-one set of seven-cell cores admits none.",
+  "keywords": [
+    "spectral graph theory",
+    "threshold graphs",
+    "eccentricity matrix",
+    "cospectral graphs",
+    "integral graphs",
+    "linear algebra"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.1.0"
+}
